@@ -818,12 +818,32 @@ namespace whav2 {
 					};
 				}
 				else if (cuartoEsc == 3) {
-					imgs = gcnew array<String^>{ "sprites/Nivel2_Abuelita01.png" };
-					desc = gcnew array<String^>{ "CASA DE LA VIEJITA NADA SOSPECHOSA" };
+					imgs = gcnew array<String^>{ 
+						"sprites/Nivel2_Abuelita01.png",
+						"sprites/Nivel2_Abuelita02.png",
+						"sprites/Nivel2_Abuelita03.png",
+						"sprites/Nivel2_Abuelita04.png"
+					};
+					desc = gcnew array<String^>{
+						" ",
+						"Abuelita!",
+						"La sanguijuela magica esta atacando",
+						"El mago de ala ancha esta utilizando magia prohibida para ayudar"
+					};
 				}
 				else if (cuartoEsc == 4) {
-					imgs = gcnew array<String^>{ "sprites/Nivel2_Inicio04.png" };
-					desc = gcnew array<String^>{ "CASA ALQUILADA USADA POR MAGO" };
+					imgs = gcnew array<String^>{ 
+						"sprites/Nivel2_CasaAlquilada01.png",
+						"sprites/Nivel2_CasaAlquilada02.png",
+						"sprites/Nivel2_CasaAlquilada03.png",
+						"sprites/Nivel2_CasaAlquilada04.png"
+					};
+					desc = gcnew array<String^>{ 
+						"Ese libro tiene un portal",
+						"La sanguijuela magica esta aqui",
+						"Parece que ha pintado un hechizo gigante",
+						"Es un hechizo explosivo!"
+					};
 				}
 				else if (cuartoEsc == 6) {
 					imgs = gcnew array<String^>{
