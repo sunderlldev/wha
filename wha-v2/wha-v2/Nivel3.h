@@ -641,6 +641,16 @@ public:
 	int getVidas() { return protagonista != nullptr ? protagonista->getVidas() : 3; }
 	int getTiempoSegundos() { return (ticksJuego * 25) / 1000; }
 	int getCantidadInventario() { return inventario->getCantidad(); }
+	int getPuntaje() {
+		int t = getTiempoSegundos();
+		int bonoTiempo = (t < 300) ? (300 - t) : 0;
+		int total = 500;
+		total += getVidas() * 100;
+		total += runasReunidas * 100;
+		total += (!aceptoSemilla ? 200 : 100);
+		total += bonoTiempo;
+		return total;
+	}
 	std::string getInventarioNombre(int i) { return inventario->getItem(i).nombre; }
 	std::string getInventarioDescripcion(int i) { return inventario->getItem(i).descripcion; }
 	bool getAceptoSemilla() { return aceptoSemilla; }

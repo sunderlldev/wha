@@ -1,5 +1,6 @@
 #pragma once
 #include "GestorAudio.h"
+#include "Utilidades.h"
 
 namespace whav2 {
 
@@ -61,13 +62,11 @@ namespace whav2 {
 				return;
 			}
 
-			// 1. Borrar imagen anterior y poner la nueva centrada sin deformar
 			LimpiarImagenActual();
-			if (!String::IsNullOrEmpty(rutasImagenes[indice]) && System::IO::File::Exists(rutasImagenes[indice])) {
-				pbEscena->Image = Image::FromFile(rutasImagenes[indice]);
+			if (!String::IsNullOrEmpty(rutasImagenes[indice])) {
+				pbEscena->Image = CargarBitmapSeguroComun(rutasImagenes[indice], false);
 			}
 
-			// 2. Programar cambio a la siguiente escena
 			int duracion = (tiemposMs != nullptr && indice < tiemposMs->Length && tiemposMs[indice] > 0)
 				? tiemposMs[indice]
 				: 3000;
@@ -98,7 +97,6 @@ namespace whav2 {
 		}
 
 	public:
-		// Constructor: imágenes, tiempos (ms) y un único audio para toda la cinemática (o "" si no lleva)
 		FormCinematica(array<String^>^ imgs, array<int>^ tiempos, String^ audioCinematica) {
 			this->rutasImagenes = imgs;
 			this->tiemposMs = tiempos;
@@ -106,7 +104,7 @@ namespace whav2 {
 			this->indiceActual = 0;
 			this->gestorAudio = new GestorAudio();
 
-			this->Text = "Cinemática - Witch Hat Atelier";
+			this->Text = "CinemÃ¡tica - Witch Hat Atelier";
 			this->ClientSize = System::Drawing::Size(800, 520);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedDialog;
 			this->MaximizeBox = false;
@@ -115,7 +113,6 @@ namespace whav2 {
 			this->BackColor = Color::FromArgb(9, 14, 21);
 			this->FormClosing += gcnew FormClosingEventHandler(this, &FormCinematica::FormCinematica_FormClosing);
 
-			// Imagen más amplia al no haber subtítulos
 			pbEscena = gcnew PictureBox();
 			pbEscena->Location = Point(20, 20);
 			pbEscena->Size = System::Drawing::Size(760, 440);
@@ -136,11 +133,17 @@ namespace whav2 {
 			tmrEscena = gcnew Timer();
 			tmrEscena->Tick += gcnew EventHandler(this, &FormCinematica::tmrEscena_Tick);
 
-			// Arranca el audio una sola vez para toda la cinemática
 			IniciarAudioCinematica();
 
 			if (rutasImagenes != nullptr && rutasImagenes->Length > 0) {
 				CargarEscena(0);
+			}
+		}
+
+		~FormCinematica() {
+			if (gestorAudio != nullptr) {
+				delete gestorAudio;
+				gestorAudio = nullptr;
 			}
 		}
 	};

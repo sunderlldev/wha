@@ -30,6 +30,7 @@ namespace whav2 {
 		System::Windows::Forms::Button^ btnLore;
 		System::Windows::Forms::Button^ btnCreditos;
 		System::Windows::Forms::Button^ btnCargar;
+		System::Windows::Forms::Button^ btnLeaderboard;
 		System::Windows::Forms::Button^ btnSalir;
 		System::Windows::Forms::Button^ btnHudControles;
 		System::Windows::Forms::Button^ btnHudInventario;
@@ -43,6 +44,7 @@ namespace whav2 {
 			this->timerJuego = (gcnew System::Windows::Forms::Timer(this->components));
 			this->pnlMenu = (gcnew System::Windows::Forms::Panel());
 			this->btnSalir = (gcnew System::Windows::Forms::Button());
+			this->btnLeaderboard = (gcnew System::Windows::Forms::Button());
 			this->btnCargar = (gcnew System::Windows::Forms::Button());
 			this->btnCreditos = (gcnew System::Windows::Forms::Button());
 			this->btnLore = (gcnew System::Windows::Forms::Button());
@@ -67,6 +69,7 @@ namespace whav2 {
 				static_cast<System::Int32>(static_cast<System::Byte>(34)));
 			this->pnlMenu->BackgroundImageLayout = System::Windows::Forms::ImageLayout::None;
 			this->pnlMenu->Controls->Add(this->btnSalir);
+			this->pnlMenu->Controls->Add(this->btnLeaderboard);
 			this->pnlMenu->Controls->Add(this->btnCargar);
 			this->pnlMenu->Controls->Add(this->btnCreditos);
 			this->pnlMenu->Controls->Add(this->btnLore);
@@ -92,13 +95,35 @@ namespace whav2 {
 			this->btnSalir->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10, System::Drawing::FontStyle::Bold));
 			this->btnSalir->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(48)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
 				static_cast<System::Int32>(static_cast<System::Byte>(34)));
-			this->btnSalir->Location = System::Drawing::Point(730, 520);
+			this->btnSalir->Location = System::Drawing::Point(730, 515);
 			this->btnSalir->Name = L"btnSalir";
-			this->btnSalir->Size = System::Drawing::Size(194, 38);
-			this->btnSalir->TabIndex = 5;
+			this->btnSalir->Size = System::Drawing::Size(194, 36);
+			this->btnSalir->TabIndex = 6;
 			this->btnSalir->Text = L"SALIR";
 			this->btnSalir->UseVisualStyleBackColor = false;
 			this->btnSalir->Click += gcnew System::EventHandler(this, &MyForm::btnSalir_Click);
+			// 
+			// btnLeaderboard
+			// 
+			this->btnLeaderboard->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(234)), static_cast<System::Int32>(static_cast<System::Byte>(224)),
+				static_cast<System::Int32>(static_cast<System::Byte>(200)));
+			this->btnLeaderboard->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->btnLeaderboard->FlatAppearance->BorderSize = 0;
+			this->btnLeaderboard->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(210)),
+				static_cast<System::Int32>(static_cast<System::Byte>(196)), static_cast<System::Int32>(static_cast<System::Byte>(170)));
+			this->btnLeaderboard->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(247)),
+				static_cast<System::Int32>(static_cast<System::Byte>(240)), static_cast<System::Int32>(static_cast<System::Byte>(224)));
+			this->btnLeaderboard->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnLeaderboard->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10, System::Drawing::FontStyle::Bold));
+			this->btnLeaderboard->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(48)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
+				static_cast<System::Int32>(static_cast<System::Byte>(34)));
+			this->btnLeaderboard->Location = System::Drawing::Point(730, 471);
+			this->btnLeaderboard->Name = L"btnLeaderboard";
+			this->btnLeaderboard->Size = System::Drawing::Size(194, 36);
+			this->btnLeaderboard->TabIndex = 5;
+			this->btnLeaderboard->Text = L"LEADERBOARD";
+			this->btnLeaderboard->UseVisualStyleBackColor = false;
+			this->btnLeaderboard->Click += gcnew System::EventHandler(this, &MyForm::btnLeaderboard_Click);
 			// 
 			// btnCargar
 			// 
@@ -114,9 +139,9 @@ namespace whav2 {
 			this->btnCargar->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10, System::Drawing::FontStyle::Bold));
 			this->btnCargar->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(48)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
 				static_cast<System::Int32>(static_cast<System::Byte>(34)));
-			this->btnCargar->Location = System::Drawing::Point(730, 472);
+			this->btnCargar->Location = System::Drawing::Point(730, 427);
 			this->btnCargar->Name = L"btnCargar";
-			this->btnCargar->Size = System::Drawing::Size(194, 38);
+			this->btnCargar->Size = System::Drawing::Size(194, 36);
 			this->btnCargar->TabIndex = 4;
 			this->btnCargar->Text = L"CARGAR PARTIDA";
 			this->btnCargar->UseVisualStyleBackColor = false;
@@ -136,9 +161,9 @@ namespace whav2 {
 			this->btnCreditos->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10, System::Drawing::FontStyle::Bold));
 			this->btnCreditos->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(48)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
 				static_cast<System::Int32>(static_cast<System::Byte>(34)));
-			this->btnCreditos->Location = System::Drawing::Point(730, 424);
+			this->btnCreditos->Location = System::Drawing::Point(730, 383);
 			this->btnCreditos->Name = L"btnCreditos";
-			this->btnCreditos->Size = System::Drawing::Size(194, 38);
+			this->btnCreditos->Size = System::Drawing::Size(194, 36);
 			this->btnCreditos->TabIndex = 3;
 			this->btnCreditos->Text = L"CRÉDITOS DEL PROYECTO";
 			this->btnCreditos->UseVisualStyleBackColor = false;
@@ -158,9 +183,9 @@ namespace whav2 {
 			this->btnLore->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10, System::Drawing::FontStyle::Bold));
 			this->btnLore->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(48)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
 				static_cast<System::Int32>(static_cast<System::Byte>(34)));
-			this->btnLore->Location = System::Drawing::Point(730, 376);
+			this->btnLore->Location = System::Drawing::Point(730, 339);
 			this->btnLore->Name = L"btnLore";
-			this->btnLore->Size = System::Drawing::Size(194, 38);
+			this->btnLore->Size = System::Drawing::Size(194, 36);
 			this->btnLore->TabIndex = 2;
 			this->btnLore->Text = L"LORE DE LA OBRA";
 			this->btnLore->UseVisualStyleBackColor = false;
@@ -180,9 +205,9 @@ namespace whav2 {
 			this->btnControles->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10, System::Drawing::FontStyle::Bold));
 			this->btnControles->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(48)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
 				static_cast<System::Int32>(static_cast<System::Byte>(34)));
-			this->btnControles->Location = System::Drawing::Point(730, 328);
+			this->btnControles->Location = System::Drawing::Point(730, 295);
 			this->btnControles->Name = L"btnControles";
-			this->btnControles->Size = System::Drawing::Size(194, 38);
+			this->btnControles->Size = System::Drawing::Size(194, 36);
 			this->btnControles->TabIndex = 1;
 			this->btnControles->Text = L"CÓMO JUGAR";
 			this->btnControles->UseVisualStyleBackColor = false;
@@ -202,9 +227,9 @@ namespace whav2 {
 			this->btnJugar->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10, System::Drawing::FontStyle::Bold));
 			this->btnJugar->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(48)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
 				static_cast<System::Int32>(static_cast<System::Byte>(34)));
-			this->btnJugar->Location = System::Drawing::Point(730, 280);
+			this->btnJugar->Location = System::Drawing::Point(730, 251);
 			this->btnJugar->Name = L"btnJugar";
-			this->btnJugar->Size = System::Drawing::Size(194, 38);
+			this->btnJugar->Size = System::Drawing::Size(194, 36);
 			this->btnJugar->TabIndex = 0;
 			this->btnJugar->Text = L"SELECCIONAR NIVEL";
 			this->btnJugar->UseVisualStyleBackColor = false;
@@ -364,6 +389,9 @@ namespace whav2 {
 		bool nivel1Completado;
 		bool nivel2Completado;
 		bool nivel3Completado;
+		int puntajeNivel1;
+		int puntajeNivel2;
+		int puntajeNivel3;
 
 		void CargarProgresoNiveles();
 		void GuardarProgresoNiveles();
@@ -395,6 +423,7 @@ namespace whav2 {
 		void btnLore_Click(System::Object^ sender, System::EventArgs^ e);
 		void btnCreditos_Click(System::Object^ sender, System::EventArgs^ e);
 		void btnCargar_Click(System::Object^ sender, System::EventArgs^ e);
+		void btnLeaderboard_Click(System::Object^ sender, System::EventArgs^ e);
 		void btnSalir_Click(System::Object^ sender, System::EventArgs^ e);
 		void btnHudControles_Click(System::Object^ sender, System::EventArgs^ e);
 		void btnHudInventario_Click(System::Object^ sender, System::EventArgs^ e);

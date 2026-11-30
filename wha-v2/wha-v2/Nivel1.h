@@ -1662,6 +1662,17 @@ public:
 	int getTiempoSegundos() { return (ticksJuego * 25) / 1000; }
 	int getCantidadInventario() { return inventario->getCantidad(); }
 	int getCapacidadInventario() { return inventario->getCapacidad(); }
+	int getPuntaje() {
+		int t = getTiempoSegundos();
+		int bonoTiempo = (t < 300) ? (300 - t) : 0;
+		int total = 400;
+		total += getVidas() * 100;
+		total += getCantidadInventario() * 40;
+		if (myrphonRescatado) total += 200;
+		if (trollDescubierto) total += 100;
+		total += bonoTiempo;
+		return total;
+	}
 	bool getMisionCompletada() { return misionCompletada; }
 	bool getMyrphonRescatado() { return myrphonRescatado; }
 	bool getEnIntro() { return enIntro; }

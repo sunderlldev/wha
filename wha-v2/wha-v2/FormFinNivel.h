@@ -198,6 +198,9 @@ namespace whav2 {
 			else if (nivel == 2 && puntajeNivel >= 0) {
 				lblStats->Text = "Tiempo: " + tiempo.ToString() + " s  ·  Cuartos: " + cuartosVisitados.ToString() + "/" + totalCuartos.ToString() + "  ·  Puntaje: " + puntajeNivel.ToString();
 			}
+			else if (puntajeNivel >= 0) {
+				lblStats->Text = "Tiempo: " + tiempo.ToString() + " s  ·  Objetos: " + objetos.ToString() + "  ·  Puntaje: " + puntajeNivel.ToString();
+			}
 			else {
 				lblStats->Text = "Tiempo: " + tiempo.ToString() + " s   ·   Objetos: " + objetos.ToString();
 			}

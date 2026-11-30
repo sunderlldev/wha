@@ -154,6 +154,7 @@
     <ClInclude Include="FormFinNivel.h" />
     <ClInclude Include="FormGuardarCargar.h" />
     <ClInclude Include="FormInventario.h" />
+    <ClInclude Include="FormLeaderboard.h" />
     <ClInclude Include="FormLore.h" />
     <ClInclude Include="FormMinijuego.h" />
     <ClInclude Include="FormMisiones.h" />
@@ -170,6 +171,7 @@
     <ClInclude Include="FormSelectorNivel.h" />
     <ClInclude Include="NPC.h" />
     <ClInclude Include="Protagonista.h" />
+    <ClInclude Include="Ranking.h" />
     <ClInclude Include="Utilidades.h" />
   </ItemGroup>
   <ItemGroup>

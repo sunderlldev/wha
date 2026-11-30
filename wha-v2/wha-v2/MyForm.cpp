@@ -17,6 +17,7 @@
 #include "FormMisiones.h"
 #include "FormSelectorNivel.h"
 #include "FormReflexion.h"
+#include "FormLeaderboard.h"
 #include "FormEscenaCuarto.h"
 #include "FormCinematica.h"
 
@@ -59,6 +60,9 @@ namespace whav2 {
 		nivel1Completado = false;
 		nivel2Completado = false;
 		nivel3Completado = false;
+		puntajeNivel1 = 0;
+		puntajeNivel2 = 0;
+		puntajeNivel3 = 0;
 		CargarProgresoNiveles();
 
 		gPantalla = this->CreateGraphics();
@@ -265,7 +269,7 @@ namespace whav2 {
 		g->DrawImage(original, 0, 0, 960, 600);
 		delete original;
 
-		Rectangle rectMarco(709, 260, 234, 321);
+		Rectangle rectMarco(709, 230, 234, 344);
 		GraphicsPath^ marco = RutaRedondeadaMenu(rectMarco, 16);
 		SolidBrush^ fondoMarco = gcnew SolidBrush(Color::FromArgb(192, 8, 14, 22));
 		Pen^ bordeExterior = gcnew Pen(Color::FromArgb(235, 218, 190, 130), 3.0f);
@@ -274,7 +278,7 @@ namespace whav2 {
 		delete fondoMarco;
 		delete bordeExterior;
 
-		GraphicsPath^ marcoInterior = RutaRedondeadaMenu(Rectangle(716, 267, 220, 307), 12);
+		GraphicsPath^ marcoInterior = RutaRedondeadaMenu(Rectangle(716, 237, 220, 330), 12);
 		Pen^ bordeInterior = gcnew Pen(Color::FromArgb(210, 242, 234, 214), 1.0f);
 		g->DrawPath(bordeInterior, marcoInterior);
 		delete marcoInterior;
@@ -282,7 +286,7 @@ namespace whav2 {
 
 		SolidBrush^ adorno = gcnew SolidBrush(Color::FromArgb(235, 218, 190, 130));
 		int xs[4] = { 721, 931, 721, 931 };
-		int ys[4] = { 271, 271, 570, 570 };
+		int ys[4] = { 241, 241, 563, 563 };
 		for (int i = 0; i < 4; i++) {
 			g->FillPolygon(adorno, gcnew array<Point>{
 				Point(xs[i], ys[i] - 5),
@@ -292,10 +296,10 @@ namespace whav2 {
 			});
 		}
 		g->FillPolygon(adorno, gcnew array<Point>{
-			Point(826, 266), Point(833, 271), Point(826, 276), Point(819, 271)
+			Point(826, 236), Point(833, 241), Point(826, 246), Point(819, 241)
 		});
 		g->FillPolygon(adorno, gcnew array<Point>{
-			Point(826, 565), Point(833, 570), Point(826, 575), Point(819, 570)
+			Point(826, 558), Point(833, 563), Point(826, 568), Point(819, 563)
 		});
 		delete adorno;
 		delete marco;
@@ -374,19 +378,20 @@ namespace whav2 {
 				"sprites/nivel3_cinematica04.png",
 				"sprites/nivel3_cinematica05.png",
 				"sprites/nivel3_cinematica06.png",
-				"sprites/nivel3_cinematica07.png"
+				"sprites/nivel3_cinematica07.png",
 				"sprites/nivel3_cinematica08.png",
 				"sprites/nivel3_cinematica09.png",
 				"sprites/nivel3_cinematica10.png",
-				"sprites/nivel3_cinematica11.png",
+				"sprites/nivel3_cinematica11.png"
 			};
-			tiempos = gcnew array<int>{ 3000, 3000, 6000, 6000, 6000, 6000, 3000, 3000, 3000, 3000, 3000  };
+			tiempos = gcnew array<int>{ 3000, 3000, 6000, 6000, 6000, 6000, 3000, 3000, 3000, 3000, 3000 };
 			audio = "cinematica02_wha2.mp3";
 		}
 
 		if (imgs != nullptr && imgs->Length > 0) {
 			FormCinematica^ cine = gcnew FormCinematica(imgs, tiempos, audio);
 			cine->ShowDialog(this);
+			delete cine;
 		}
 	}
 
@@ -396,9 +401,8 @@ namespace whav2 {
 			if (nivelJugando == 1) N1(ptrNivel1)->iniciarNivel(1);
 			else if (nivelJugando == 2) N2(ptrNivel2)->reiniciarNivel();
 			else if (nivelJugando == 3) N3(ptrNivel3)->reiniciarNivel();
+			ReproducirCinematicaPreNivel(nivelJugando);
 		}
-
-		ReproducirCinematicaPreNivel(nivelJugando);
 
 		pnlMenu->Visible = false;
 		estadoActual = Configuracion::EN_JUEGO;
@@ -444,6 +448,18 @@ namespace whav2 {
 			if (linea == "n1=1") nivel1Completado = true;
 			else if (linea == "n2=1") nivel2Completado = true;
 			else if (linea == "n3=1") nivel3Completado = true;
+			else if (linea.rfind("p1=", 0) == 0) {
+				int val = 0;
+				if (System::Int32::TryParse(ToManaged(linea.substr(3)), val)) puntajeNivel1 = val;
+			}
+			else if (linea.rfind("p2=", 0) == 0) {
+				int val = 0;
+				if (System::Int32::TryParse(ToManaged(linea.substr(3)), val)) puntajeNivel2 = val;
+			}
+			else if (linea.rfind("p3=", 0) == 0) {
+				int val = 0;
+				if (System::Int32::TryParse(ToManaged(linea.substr(3)), val)) puntajeNivel3 = val;
+			}
 		}
 		arch.close();
 	}
@@ -454,6 +470,9 @@ namespace whav2 {
 		arch << "n1=" << (nivel1Completado ? 1 : 0) << "\n";
 		arch << "n2=" << (nivel2Completado ? 1 : 0) << "\n";
 		arch << "n3=" << (nivel3Completado ? 1 : 0) << "\n";
+		arch << "p1=" << puntajeNivel1 << "\n";
+		arch << "p2=" << puntajeNivel2 << "\n";
+		arch << "p3=" << puntajeNivel3 << "\n";
 		arch.close();
 	}
 
@@ -487,6 +506,12 @@ namespace whav2 {
 		if (frm->ShowDialog(this) == System::Windows::Forms::DialogResult::OK) {
 			IniciarNivelSeleccionado(1, false);
 		}
+	}
+
+	void MyForm::btnLeaderboard_Click(Object^ sender, EventArgs^ e) {
+		FormLeaderboard^ frm = gcnew FormLeaderboard();
+		frm->ShowDialog(this);
+		delete frm;
 	}
 
 	void MyForm::btnSalir_Click(Object^ sender, EventArgs^ e) {
@@ -728,37 +753,51 @@ namespace whav2 {
 		timerJuego->Stop();
 		N1(ptrNivel1)->pausarAudio();
 
-		if (!esDerrota) {
-			if (numNivel == 1) nivel1Completado = true;
-			else if (numNivel == 2) nivel2Completado = true;
-			else if (numNivel == 3) nivel3Completado = true;
-			GuardarProgresoNiveles();
-		}
-
 		int t = 0;
 		int objs = 0;
 		bool extra = false;
+		int puntActual = -1;
 		if (numNivel == 1) {
 			t = N1(ptrNivel1)->getTiempoSegundos();
 			objs = N1(ptrNivel1)->getCantidadInventario();
 			extra = N1(ptrNivel1)->getMyrphonRescatado();
+			puntActual = N1(ptrNivel1)->getPuntaje();
 		}
 		else if (numNivel == 2) {
 			t = N2(ptrNivel2)->getTiempoSegundos();
 			objs = N2(ptrNivel2)->getCantidadInventario();
 			extra = true;
+			puntActual = N2(ptrNivel2)->getPuntaje();
 		}
 		else {
 			t = N3(ptrNivel3)->getTiempoSegundos();
 			objs = N3(ptrNivel3)->getCantidadInventario();
 			extra = N3(ptrNivel3)->getAceptoSemilla();
+			puntActual = N3(ptrNivel3)->getPuntaje();
+		}
+
+		if (!esDerrota) {
+			if (numNivel == 1) {
+				nivel1Completado = true;
+				puntajeNivel1 = puntActual;
+			}
+			else if (numNivel == 2) {
+				nivel2Completado = true;
+				puntajeNivel2 = puntActual;
+			}
+			else if (numNivel == 3) {
+				nivel3Completado = true;
+				puntajeNivel3 = puntActual;
+			}
+			GuardarProgresoNiveles();
 		}
 
 		FormFinNivel^ frm = (numNivel == 2)
-			? gcnew FormFinNivel(t, objs, extra, numNivel, N2(ptrNivel2)->getPuntaje(), N2(ptrNivel2)->getCuartosExplorados(), N2(ptrNivel2)->getTotalCuartos(), esDerrota)
-			: gcnew FormFinNivel(t, objs, extra, numNivel, esDerrota);
+			? gcnew FormFinNivel(t, objs, extra, numNivel, puntActual, N2(ptrNivel2)->getCuartosExplorados(), N2(ptrNivel2)->getTotalCuartos(), esDerrota)
+			: gcnew FormFinNivel(t, objs, extra, numNivel, puntActual, 0, 1, esDerrota);
 		frm->ShowDialog(this);
 		int accion = frm->getAccion();
+		delete frm;
 		if (accion == 1) {
 			IniciarNivelSeleccionado(numNivel, true);
 		}
@@ -766,8 +805,9 @@ namespace whav2 {
 			if (numNivel == 1) IniciarNivelSeleccionado(2, true);
 			else if (numNivel == 2) IniciarNivelSeleccionado(3, true);
 			else {
-				FormReflexion^ frmRef = gcnew FormReflexion();
+				FormReflexion^ frmRef = gcnew FormReflexion(puntajeNivel1, puntajeNivel2, puntajeNivel3);
 				frmRef->ShowDialog(this);
+				delete frmRef;
 				MostrarMenuPrincipal();
 			}
 		}

@@ -24,6 +24,7 @@ audit_log.txt
 partida_guardada.txt
 progreso_niveles.txt
 reflexion_final.txt
+*.dat
 .wha_datos/
 /.gitnexus/
 /PC1_U20261B980/
