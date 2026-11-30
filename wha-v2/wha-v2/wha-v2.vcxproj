@@ -134,6 +134,7 @@
   <ItemGroup>
     <ClInclude Include="AudioMotor.h" />
     <ClInclude Include="Enemigo.h" />
+    <ClInclude Include="FormCinematica.h" />
     <ClInclude Include="ItemMagico.h" />
     <ClInclude Include="MapaNivel2.h" />
     <ClInclude Include="MyForm.h">

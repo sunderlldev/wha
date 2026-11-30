@@ -374,6 +374,7 @@ namespace whav2 {
 		void GenerarFondoMenuDesdeImagen();
 		void ActualizarTextoBotonJugar();
 		void MostrarMenuPrincipal();
+		void ReproducirCinematicaPreNivel(int numNivel);
 		void IniciarNivelSeleccionado(int numNivel, bool reiniciar);
 		void ConfigurarPersonajesEnControles(System::Windows::Forms::Form^ frmBase);
 		void AbrirControlesRapido();

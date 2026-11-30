@@ -18,6 +18,7 @@
 #include "FormSelectorNivel.h"
 #include "FormReflexion.h"
 #include "FormEscenaCuarto.h"
+#include "FormCinematica.h"
 
 using namespace System;
 using namespace System::Drawing;
@@ -326,6 +327,69 @@ namespace whav2 {
 		this->Invalidate();
 	}
 
+	void MyForm::ReproducirCinematicaPreNivel(int numNivel) {
+		array<String^>^ imgs = nullptr;
+		array<int>^ tiempos = nullptr;
+		String^ audio = "";
+
+		if (numNivel == 1) {
+			imgs = gcnew array<String^>{
+				"sprites/cinematica_inicio01.png",
+					"sprites/cinematica_inicio02.png",
+					"sprites/cinematica_inicio03.png",
+					"sprites/cinematica_inicio04.png",
+					"sprites/cinematica_inicio05.png",
+					"sprites/cinematica_inicio06.png",
+					"sprites/cinematica_inicio07.png",
+					"sprites/nivel1_cinematica01.png",
+					"sprites/nivel1_cinematica02.png",
+					"sprites/nivel1_cinematica03.png",
+					"sprites/nivel1_cinematica04.png",
+					"sprites/nivel1_cinematica05.png",
+					"sprites/nivel1_cinematica06.png",
+					"sprites/nivel1_cinematica07.png"
+			};
+			tiempos = gcnew array<int>{ 3000, 3000, 3000, 3000, 3000, 3000, 3000,
+				3000, 3000, 3000, 3000, 3000, 3000, 3000};
+			audio = "cinematica01_wha2.mp3";
+		}
+		else if (numNivel == 2) {
+			imgs = gcnew array<String^>{
+				"sprites/nivel2_cinematica01.png",
+				"sprites/nivel2_cinematica02.png",
+				"sprites/nivel2_cinematica03.png",
+				"sprites/nivel2_cinematica04.png",
+				"sprites/nivel2_cinematica05.png",
+				"sprites/nivel2_cinematica06.png",
+				"sprites/nivel2_cinematica07.png"
+			};
+			tiempos = gcnew array<int>{ 3000, 3000, 3000, 3000, 3000, 3000, 3000 };
+			audio = "cinematica02_wha2.mp3";
+		}
+		else if (numNivel == 3) {
+			imgs = gcnew array<String^>{
+				"sprites/nivel3_cinematica01.png",
+				"sprites/nivel3_cinematica02.png",
+				"sprites/nivel3_cinematica03.png",
+				"sprites/nivel3_cinematica04.png",
+				"sprites/nivel3_cinematica05.png",
+				"sprites/nivel3_cinematica06.png",
+				"sprites/nivel3_cinematica07.png"
+				"sprites/nivel3_cinematica08.png",
+				"sprites/nivel3_cinematica09.png",
+				"sprites/nivel3_cinematica10.png",
+				"sprites/nivel3_cinematica11.png",
+			};
+			tiempos = gcnew array<int>{ 3000, 3000, 6000, 6000, 6000, 6000, 3000, 3000, 3000, 3000, 3000  };
+			audio = "cinematica02_wha2.mp3";
+		}
+
+		if (imgs != nullptr && imgs->Length > 0) {
+			FormCinematica^ cine = gcnew FormCinematica(imgs, tiempos, audio);
+			cine->ShowDialog(this);
+		}
+	}
+
 	void MyForm::IniciarNivelSeleccionado(int numNivel, bool reiniciar) {
 		nivelJugando = numNivel;
 		if (reiniciar) {
@@ -333,6 +397,9 @@ namespace whav2 {
 			else if (nivelJugando == 2) N2(ptrNivel2)->reiniciarNivel();
 			else if (nivelJugando == 3) N3(ptrNivel3)->reiniciarNivel();
 		}
+
+		ReproducirCinematicaPreNivel(nivelJugando);
+
 		pnlMenu->Visible = false;
 		estadoActual = Configuracion::EN_JUEGO;
 		teclaArriba = teclaAbajo = teclaIzquierda = teclaDerecha = false;
@@ -818,12 +885,32 @@ namespace whav2 {
 					};
 				}
 				else if (cuartoEsc == 3) {
-					imgs = gcnew array<String^>{ "sprites/Nivel2_Abuelita01.png" };
-					desc = gcnew array<String^>{ "CASA DE LA VIEJITA NADA SOSPECHOSA" };
+					imgs = gcnew array<String^>{ 
+						"sprites/Nivel2_Abuelita01.png",
+						"sprites/Nivel2_Abuelita02.png",
+						"sprites/Nivel2_Abuelita03.png",
+						"sprites/Nivel2_Abuelita04.png"
+					};
+					desc = gcnew array<String^>{
+						" ",
+						"Abuelita!",
+						"La sanguijuela magica esta atacando",
+						"El mago de ala ancha esta utilizando magia prohibida para ayudar"
+					};
 				}
 				else if (cuartoEsc == 4) {
-					imgs = gcnew array<String^>{ "sprites/Nivel2_Inicio04.png" };
-					desc = gcnew array<String^>{ "CASA ALQUILADA USADA POR MAGO" };
+					imgs = gcnew array<String^>{ 
+						"sprites/Nivel2_CasaAlquilada01.png",
+						"sprites/Nivel2_CasaAlquilada02.png",
+						"sprites/Nivel2_CasaAlquilada03.png",
+						"sprites/Nivel2_CasaAlquilada04.png"
+					};
+					desc = gcnew array<String^>{ 
+						"Ese libro tiene un portal",
+						"La sanguijuela magica esta aqui",
+						"Parece que ha pintado un hechizo gigante",
+						"Es un hechizo explosivo!"
+					};
 				}
 				else if (cuartoEsc == 6) {
 					imgs = gcnew array<String^>{
